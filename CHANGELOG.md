@@ -8,6 +8,10 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-01
+
+Tells you when saving a domain recreated the reverse proxy for Let's Encrypt, and makes the Registry page retry and show the reason while the registry restarts.
+
 ### UI UX Improvement
 
 - Registry page: while the local registry restarts (for example right after deleting an image) the image list is retried automatically a few times instead of failing; if it is still unreachable it shows the API's message with a Retry button. Opening the tags of an image retries the same way and offers Retry.
@@ -871,7 +875,8 @@ First stable release of the dashboard. The feature set is that of 0.1.0-rc.1; th
   backups, notifications, and account/instance settings.
 - A web terminal (shell on the host or inside the API container) over WebSocket.
 
-[Unreleased]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.0-rc.1...v0.1.0
