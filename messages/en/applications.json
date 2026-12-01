@@ -417,6 +417,7 @@
       "bodyWithDomains": "These domains are not reachable until it runs again. Adding a domain starts it automatically; an owner can also start it on the <link>Reverse proxy</link> page."
     },
     "notDeployed": "Domains are applied to the container when the application is deployed.",
+    "proxyRecreated": "The proxy was recreated to enable Let's Encrypt certificates (it started before the ACME email was set). Routed apps were unavailable for a few seconds.",
     "autoProvisioned": {
       "title": "Reverse proxy was not running — it has been started automatically",
       "intro": "The proxy (Traefik) was not running before this, so it was started automatically for the domain <code>{host}</code>. Check these one by one if the domain is still unreachable after a few minutes:",

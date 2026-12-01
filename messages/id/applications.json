@@ -417,6 +417,7 @@
       "bodyWithDomains": "Domain ini tidak dapat diakses sampai proxy berjalan lagi. Menambahkan domain akan menjalankannya otomatis; owner juga dapat menjalankannya di halaman <link>Reverse proxy</link>."
     },
     "notDeployed": "Domain dipasang ke container saat aplikasi di-deploy.",
+    "proxyRecreated": "Proxy dibuat ulang untuk mengaktifkan sertifikat Let's Encrypt (proxy mulai sebelum email ACME diisi). Aplikasi yang dirutekan sempat tidak tersedia beberapa detik.",
     "autoProvisioned": {
       "title": "Reverse proxy belum aktif — sudah dinyalakan otomatis",
       "intro": "Proxy (Traefik) belum jalan sebelum ini, jadi sudah diaktifkan otomatis untuk domain <code>{host}</code>. Cek satu per satu kalau domain belum bisa diakses setelah beberapa menit:",

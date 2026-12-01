@@ -459,36 +459,39 @@ export async function addDomainAction(
     // flattened here so `Domain.proxyAutoProvisioned` stays the one place
     // callers read it from, matching how `proxyAutoProvisioned` is already
     // modeled on the type.
-    const { domain, proxyAutoProvisioned, dnsWarning } = await api<{
-      domain: Domain
-      proxyAutoProvisioned: boolean
-      dnsWarning?: string | null
-    }>(`/applications/${applicationId}/domains`, {
-      method: "POST",
-      body: {
-        host: host.trim().toLowerCase(),
-        https,
-        // Only meaningful for https; omitted = automatic Let's Encrypt.
-        ...(https && certificateId ? { certificateId } : {}),
-        ...(https && dns?.certMode && dns.certMode !== "http"
-          ? { certMode: dns.certMode }
-          : {}),
-        ...(dns?.dnsConnectionId
-          ? {
-              dnsConnectionId: dns.dnsConnectionId,
-              dnsProxied: dns.dnsProxied ?? false,
-              dnsOverwrite: dns.dnsOverwrite ?? false,
-            }
-          : {}),
-      },
-      token: await requireToken(),
-    })
+    const { domain, proxyAutoProvisioned, proxyRecreated, dnsWarning } =
+      await api<{
+        domain: Domain
+        proxyAutoProvisioned: boolean
+        proxyRecreated?: boolean
+        dnsWarning?: string | null
+      }>(`/applications/${applicationId}/domains`, {
+        method: "POST",
+        body: {
+          host: host.trim().toLowerCase(),
+          https,
+          // Only meaningful for https; omitted = automatic Let's Encrypt.
+          ...(https && certificateId ? { certificateId } : {}),
+          ...(https && dns?.certMode && dns.certMode !== "http"
+            ? { certMode: dns.certMode }
+            : {}),
+          ...(dns?.dnsConnectionId
+            ? {
+                dnsConnectionId: dns.dnsConnectionId,
+                dnsProxied: dns.dnsProxied ?? false,
+                dnsOverwrite: dns.dnsOverwrite ?? false,
+              }
+            : {}),
+        },
+        token: await requireToken(),
+      })
     revalidatePath(`/applications/${applicationId}`)
     return {
       ok: true,
       data: {
         ...domain,
         proxyAutoProvisioned,
+        proxyRecreated: proxyRecreated ?? false,
         dnsWarning: dnsWarning ?? null,
       },
     }

@@ -234,6 +234,8 @@ export interface Domain {
    * confirmed to return it.
    */
   proxyAutoProvisioned?: boolean
+  /** Set by add-domain when a running proxy without a Let's Encrypt resolver was recreated to get one (routed apps were down for a few seconds). */
+  proxyRecreated?: boolean
 }
 
 /** Mirrors Mount in aoox-api. `file` mounts are always read-only. */

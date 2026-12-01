@@ -8,6 +8,10 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ## [Unreleased]
 
+### UI UX Improvement
+
+- A toast now tells you when saving an https domain (application domain or registry domain) recreated the reverse proxy to enable Let's Encrypt certificates, so you know routed apps were down for a few seconds.
+
 ## [0.1.2] - 2026-11-24
 
 Makes the image update check button and the newer-version notice on the Deploy tab of an image application easier to see.

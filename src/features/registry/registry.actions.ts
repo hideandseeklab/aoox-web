@@ -117,13 +117,16 @@ export async function removeSelfHostedAction(
 export async function setRegistryDomainAction(
   registryId: string,
   domain: string | null
-): Promise<ActionResult<Registry>> {
+): Promise<ActionResult<Registry & { proxyRecreated?: boolean }>> {
   try {
-    const data = await api<Registry>(`/registries/${registryId}/domain`, {
-      method: "PATCH",
-      body: { domain },
-      token: await requireToken(),
-    })
+    const data = await api<Registry & { proxyRecreated?: boolean }>(
+      `/registries/${registryId}/domain`,
+      {
+        method: "PATCH",
+        body: { domain },
+        token: await requireToken(),
+      }
+    )
     revalidatePath("/registry")
     return { ok: true, data }
   } catch (err) {

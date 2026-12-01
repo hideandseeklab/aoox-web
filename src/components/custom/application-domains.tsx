@@ -201,6 +201,7 @@ export function ApplicationDomains({
     if (r.data.dnsWarning) {
       toast.warning(td("addedWithWarning", { message: r.data.dnsWarning }))
     }
+    if (r.data.proxyRecreated) toast.info(t("domains.proxyRecreated"))
     setJustAutoProvisioned(r.data.proxyAutoProvisioned ? host : null)
     return r
   }

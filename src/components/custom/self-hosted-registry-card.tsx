@@ -588,8 +588,10 @@ export function SelfHostedRegistryCard({
               start(async () => {
                 setError(null)
                 const r = await setRegistryDomainAction(registry.id, domain)
-                if (r.ok) setDomainInput("")
-                else setError(r.error)
+                if (r.ok) {
+                  setDomainInput("")
+                  if (r.data.proxyRecreated) toast.info(t("proxyRecreated"))
+                } else setError(r.error)
               })
             }}
           >
