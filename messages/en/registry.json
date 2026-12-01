@@ -129,6 +129,7 @@
     "imageDeleted": "Image {name} deleted",
     "tagCount": "{count, plural, one {# tag} other {# tags}}",
     "deleteImageLabel": "Delete image {name}",
+    "retry": "Retry",
     "loading": "Loading…",
     "noTagsManage": "No tags (the manifests were deleted). Use the \"Delete image\" button to remove this repository from the catalog entirely.",
     "noTags": "No tags (the manifests were deleted).",
@@ -158,6 +159,9 @@
     "local": "Local registry",
     "external": "External ({count})",
     "images": "Images",
+    "retrying": "Trying again…",
+    "imagesUnavailable": "Images could not be loaded",
+    "retry": "Retry",
     "unreachable": "The registry cannot be reached."
   },
   "validation": {

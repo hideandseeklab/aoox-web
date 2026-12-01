@@ -18,10 +18,17 @@ import type {
 import { externalRegistrySchema } from "./registry.schema"
 
 export type ActionResult<T = undefined> =
-  { ok: true; data: T } | { ok: false; error: string }
+  | { ok: true; data: T }
+  // `status` is the API's HTTP status when it answered; 503 = the registry is
+  // restarting and a retry in a few seconds will likely work.
+  | { ok: false; error: string; status?: number }
 
-async function fail(err: unknown): Promise<{ ok: false; error: string }> {
-  if (err instanceof ApiError) return { ok: false, error: err.message }
+async function fail(
+  err: unknown
+): Promise<{ ok: false; error: string; status?: number }> {
+  if (err instanceof ApiError) {
+    return { ok: false, error: err.message, status: err.status }
+  }
   const t = await getTranslations("registry")
   return { ok: false, error: t("errors.serverUnreachable") }
 }

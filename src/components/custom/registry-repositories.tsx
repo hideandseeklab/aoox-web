@@ -6,6 +6,7 @@ import { useState, useTransition } from "react"
 import { toast } from "sonner"
 import { EmptyState } from "@/components/custom/empty-state"
 import { Button } from "@/components/ui/button"
+import { retryWhileUnavailable } from "@/features/registry/registry-retry"
 import {
   Dialog,
   DialogContent,
@@ -127,7 +128,11 @@ function RepositoryRow({
 
   const load = () =>
     start(async () => {
-      const r = await fetchTagsAction(registryId, repo.name)
+      setError(null)
+      // A 503 means the registry is restarting: retry before giving up.
+      const r = await retryWhileUnavailable(() =>
+        fetchTagsAction(registryId, repo.name)
+      )
       if (r.ok) setTags(r.data)
       else setError(r.error)
     })
@@ -173,9 +178,21 @@ function RepositoryRow({
       {open && (
         <div className="border-t bg-muted/20 px-4 py-2">
           {error && (
-            <p className="py-2 text-xs text-destructive" role="alert">
-              {error}
-            </p>
+            <div className="flex flex-wrap items-center gap-2 py-2">
+              <p className="text-xs text-destructive" role="alert">
+                {error}
+              </p>
+              {tags === null && (
+                <Button
+                  variant="outline"
+                  size="xs"
+                  disabled={pending}
+                  onClick={load}
+                >
+                  {t("retry")}
+                </Button>
+              )}
+            </div>
           )}
           {tags === null && !error ? (
             <p className="py-2 text-xs text-muted-foreground">{t("loading")}</p>

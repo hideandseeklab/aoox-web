@@ -1,6 +1,9 @@
 import { getTranslations } from "next-intl/server"
 import { ExternalRegistries } from "@/components/custom/external-registries"
-import { RegistryRepositories } from "@/components/custom/registry-repositories"
+import {
+  RegistryImages,
+  type RegistryImagesInitial,
+} from "@/components/custom/registry-images"
 import { SelfHostedRegistryCard } from "@/components/custom/self-hosted-registry-card"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { ScrollableTabsList } from "@/components/custom/scrollable-tabs-list"
@@ -9,6 +12,7 @@ import { Server, Cloud } from "lucide-react"
 import { canUseTerminal } from "@/features/auth/auth.entity"
 import { getVerifiedSession } from "@/features/auth/auth.session"
 import { listBackupDestinations } from "@/features/backup-destination/backup-destination.queries"
+import { ApiError } from "@/lib/api"
 import {
   getSelfHostedStatus,
   listRegistries,
@@ -31,10 +35,18 @@ export default async function RegistryPage() {
   // local registry to owners; admins may only manage its domain and images.
   const isOwner = session?.user.role === "owner"
   const selfHosted = status.registry
-  const repositories =
-    selfHosted && status.container.running
-      ? await listRepositories(selfHosted.id).catch(() => null)
-      : null
+  // A 503 (registry restarting) is retried by the client component.
+  let images: RegistryImagesInitial | null = null
+  if (selfHosted && status.container.running) {
+    try {
+      images = { repositories: await listRepositories(selfHosted.id) }
+    } catch (err) {
+      images =
+        err instanceof ApiError
+          ? { error: err.message, status: err.status }
+          : { error: t("unreachable"), status: null }
+    }
+  }
   const external = registries.filter((r) => r.type === "external")
 
   return (
@@ -65,15 +77,15 @@ export default async function RegistryPage() {
           {selfHosted && (
             <section className="space-y-2">
               <h2 className="text-sm font-medium">{t("images")}</h2>
-              {repositories === null ? (
+              {images === null ? (
                 <p className="text-xs text-muted-foreground">
                   {t("unreachable")}
                 </p>
               ) : (
-                <RegistryRepositories
+                <RegistryImages
                   registryId={selfHosted.id}
-                  repositories={repositories}
                   canManage={canManage}
+                  initial={images}
                 />
               )}
             </section>

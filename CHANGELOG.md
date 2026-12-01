@@ -10,6 +10,7 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ### UI UX Improvement
 
+- Registry page: while the local registry restarts (for example right after deleting an image) the image list is retried automatically a few times instead of failing; if it is still unreachable it shows the API's message with a Retry button. Opening the tags of an image retries the same way and offers Retry.
 - A toast now tells you when saving an https domain (application domain or registry domain) recreated the reverse proxy to enable Let's Encrypt certificates, so you know routed apps were down for a few seconds.
 
 ## [0.1.2] - 2026-11-24

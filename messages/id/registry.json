@@ -129,6 +129,7 @@
     "imageDeleted": "Image {name} dihapus",
     "tagCount": "{count} tag",
     "deleteImageLabel": "Hapus image {name}",
+    "retry": "Coba lagi",
     "loading": "Memuat…",
     "noTagsManage": "Tidak ada tag (manifest sudah dihapus). Pakai tombol \"Hapus image\" untuk membuang repo ini sepenuhnya dari katalog.",
     "noTags": "Tidak ada tag (manifest sudah dihapus).",
@@ -158,6 +159,9 @@
     "local": "Registry lokal",
     "external": "Eksternal ({count})",
     "images": "Image",
+    "retrying": "Mencoba lagi…",
+    "imagesUnavailable": "Image belum bisa dimuat",
+    "retry": "Coba lagi",
     "unreachable": "Registry tidak dapat dihubungi."
   },
   "validation": {
