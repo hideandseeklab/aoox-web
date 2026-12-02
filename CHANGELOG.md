@@ -8,6 +8,10 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-02
+
+Adds a Read timeout card to the Reverse proxy page and a notice on the Registry page when large layer pushes may be cut by the proxy.
+
 ### UI UX Improvement
 
 - Reverse proxy page: a "Read timeout" card with quick choices (Default, 10 minutes, 1 hour) and a custom value (`300`, `5m`, `1h30m`), for the aoox host and for each remote server through "Proxy on". Saving on a running proxy asks for confirmation (the proxy is recreated; routed apps are unreachable for a few seconds) and the card warns and offers "Apply" when the running proxy differs from the configured value. This replaces the "Proxy read timeout" field under Environment (now a pointer to the Proxy page) and the "Reinstall proxy" button of the old mismatch warning.
@@ -880,7 +884,8 @@ First stable release of the dashboard. The feature set is that of 0.1.0-rc.1; th
   backups, notifications, and account/instance settings.
 - A web terminal (shell on the host or inside the API container) over WebSocket.
 
-[Unreleased]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/hideandseeklab/aoox-web/compare/v0.1.0...v0.1.1
