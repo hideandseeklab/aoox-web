@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useState, useTransition } from "react"
 import { toast } from "sonner"
@@ -39,9 +40,6 @@ export function InstanceEnvCard({ status }: { status: InstanceEnvStatus }) {
   const [publicIp, setPublicIp] = useState(status.publicIp ?? "")
   const [registryPublicHost, setRegistryPublicHost] = useState(
     status.registryPublicHost ?? ""
-  )
-  const [proxyReadTimeout, setProxyReadTimeout] = useState(
-    status.proxyReadTimeout ?? ""
   )
 
   const save = (
@@ -200,23 +198,19 @@ export function InstanceEnvCard({ status }: { status: InstanceEnvStatus }) {
                 placeholder="localhost"
               />
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="env-proxy-read-timeout">
-                {t("network.readTimeout")}
-              </Label>
-              <Input
-                id="env-proxy-read-timeout"
-                value={proxyReadTimeout}
-                onChange={(e) => setProxyReadTimeout(e.target.value)}
-                placeholder={t("network.readTimeoutPlaceholder")}
-                inputMode="text"
-                autoComplete="off"
-              />
-              <p className="text-xs text-muted-foreground">
-                {t.rich("network.readTimeoutHint", { code })}
-              </p>
-            </div>
           </div>
+          <p className="text-xs text-muted-foreground">
+            {t.rich("network.readTimeoutMoved", {
+              link: (c) => (
+                <Link
+                  href="/infra/proxy"
+                  className="text-foreground underline underline-offset-2"
+                >
+                  {c}
+                </Link>
+              ),
+            })}
+          </p>
           <Button
             size="sm"
             disabled={pending || !status.installDirConfigured}
@@ -224,7 +218,6 @@ export function InstanceEnvCard({ status }: { status: InstanceEnvStatus }) {
               save("misc", {
                 publicIp: publicIp.trim(),
                 registryPublicHost: registryPublicHost.trim(),
-                proxyReadTimeout: proxyReadTimeout.trim(),
               })
             }
           >

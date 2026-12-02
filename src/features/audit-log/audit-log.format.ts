@@ -169,6 +169,7 @@ export const ACTION_KEY: Record<string, string> = {
   "POST /dns-connections/:id/test": "postDnsConnectionsTest",
   "PUT /proxy/dns": "putProxyDns",
   "DELETE /proxy/dns": "deleteProxyDns",
+  "PUT /proxy/read-timeout": "putProxyReadTimeout",
   "POST /applications/:id/domains/:domainId/dns/sync": "postApplicationsDomainsDnsSync",
   "POST /backup-destinations": "postBackupDestinations",
   "DELETE /backup-destinations/:id": "deleteBackupDestinations",

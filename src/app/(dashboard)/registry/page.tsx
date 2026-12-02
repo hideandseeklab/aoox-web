@@ -12,6 +12,7 @@ import { Server, Cloud } from "lucide-react"
 import { canUseTerminal } from "@/features/auth/auth.entity"
 import { getVerifiedSession } from "@/features/auth/auth.session"
 import { listBackupDestinations } from "@/features/backup-destination/backup-destination.queries"
+import { getProxyStatus } from "@/features/proxy/proxy.queries"
 import { ApiError } from "@/lib/api"
 import {
   getSelfHostedStatus,
@@ -47,15 +48,30 @@ export default async function RegistryPage() {
           : { error: t("unreachable"), status: null }
     }
   }
+  // What the host proxy really runs with: the registry domain goes through it, and a
+  // 60 s read timeout cuts big layer pushes. Unknown (no proxy, daemon down) = no notice.
+  let proxyReadTimeout: number | null | undefined
+  if (selfHosted?.domain) {
+    try {
+      const proxy = await getProxyStatus()
+      if (
+        proxy.installed &&
+        !proxy.unreachable &&
+        proxy.readTimeout !== undefined
+      ) {
+        proxyReadTimeout = proxy.readTimeout
+      }
+    } catch {
+      // no notice
+    }
+  }
   const external = registries.filter((r) => r.type === "external")
 
   return (
     <>
       <div>
         <h1 className="text-lg font-semibold">Registry</h1>
-        <p className="text-xs text-muted-foreground">
-          {t("description")}
-        </p>
+        <p className="text-xs text-muted-foreground">{t("description")}</p>
       </div>
 
       <Tabs defaultValue="local">
@@ -73,6 +89,7 @@ export default async function RegistryPage() {
             canManage={canManage}
             isOwner={isOwner}
             destinations={destinations}
+            proxyReadTimeout={proxyReadTimeout}
           />
           {selfHosted && (
             <section className="space-y-2">

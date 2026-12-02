@@ -9,7 +9,9 @@ import {
   Play,
   Trash2,
   Trash,
+  TriangleAlert,
 } from "lucide-react"
+import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useEffect, useState, useTransition } from "react"
 import { toast } from "sonner"
@@ -58,6 +60,7 @@ import type {
 } from "@/features/registry/registry.entity"
 import { copyOrSelect } from "@/lib/clipboard"
 import { IllustratedEmptyState } from "@/components/custom/illustrated-empty-state"
+import { TRAEFIK_DEFAULT_READ_TIMEOUT } from "@/lib/read-timeout"
 import { RegistryIllustration } from "@/components/custom/illustrations/registry-illustration"
 
 /** A revealed password hides itself again after this long (same idea as the variables page). */
@@ -68,6 +71,7 @@ export function SelfHostedRegistryCard({
   canManage,
   isOwner,
   destinations,
+  proxyReadTimeout,
 }: {
   status: SelfHostedStatus
   /** Owner or admin: may change the domain (API `@Roles('owner','admin')`). */
@@ -75,6 +79,11 @@ export function SelfHostedRegistryCard({
   /** Owner only: enable, replace, remove and garbage-collect (API `@Roles('owner')`). */
   isOwner: boolean
   destinations: BackupDestination[]
+  /**
+   * Read timeout (seconds) the host proxy runs with: null = Traefik's 60 s default,
+   * undefined = unknown (no proxy, daemon unreachable, older API).
+   */
+  proxyReadTimeout?: number | null
 }) {
   const t = useTranslations("registry.selfHosted")
   const tc = useTranslations("common")
@@ -384,9 +393,7 @@ export function SelfHostedRegistryCard({
             icon={<Info />}
             title={t("unmanaged.title")}
             description={t.rich(
-              isOwner
-                ? "unmanaged.description"
-                : "unmanaged.descriptionMember",
+              isOwner ? "unmanaged.description" : "unmanaged.descriptionMember",
               { code: (c) => <code>{c}</code> }
             )}
             actions={
@@ -556,6 +563,31 @@ export function SelfHostedRegistryCard({
             )}
           </dl>
         )}
+        {registry?.domain &&
+          proxyReadTimeout !== undefined &&
+          (proxyReadTimeout ?? TRAEFIK_DEFAULT_READ_TIMEOUT) <=
+            TRAEFIK_DEFAULT_READ_TIMEOUT && (
+            <ActionAlert
+              variant="warning"
+              icon={<TriangleAlert />}
+              title={t("readTimeoutNotice.title")}
+              description={t.rich("readTimeoutNotice.body", {
+                code: (c) => <code>{c}</code>,
+                value: t("readTimeoutNotice.seconds", {
+                  n: proxyReadTimeout ?? TRAEFIK_DEFAULT_READ_TIMEOUT,
+                }),
+              })}
+              actions={
+                isOwner || canManage ? (
+                  <Button variant="outline" asChild>
+                    <Link href="/infra/proxy">
+                      {t("readTimeoutNotice.open")}
+                    </Link>
+                  </Button>
+                ) : undefined
+              }
+            />
+          )}
         {registry && !registry.domain && localOnly && (
           <Alert>
             <Info />

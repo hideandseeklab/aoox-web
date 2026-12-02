@@ -28,9 +28,7 @@
       "publicIp": "IP publik",
       "publicIpPlaceholder": "kosong = deteksi otomatis",
       "registryHost": "Host publik registry",
-      "readTimeout": "Batas waktu baca proxy",
-      "readTimeoutPlaceholder": "kosong = 60 (bawaan Traefik)",
-      "readTimeoutHint": "Detik yang boleh dipakai klien untuk mengirim satu request utuh, termasuk unggahan (<code>300</code> atau <code>5m</code>, 1 sampai 86400). Bawaan Traefik 60 dtk; naikkan untuk unggahan besar dari koneksi lambat, mis. 300. Berlaku untuk setiap proxy yang dipasang aoox, dan baru aktif setelah proxy dipasang ulang.",
+      "readTimeoutMoved": "Batas waktu baca proxy dipindahkan ke <link>halaman Proxy</link>.",
       "save": "Simpan Jaringan"
     }
   },
@@ -213,13 +211,6 @@
     "readTimeout": "Batas waktu baca",
     "readTimeoutDefault": "60 dtk (bawaan)",
     "readTimeoutSeconds": "{seconds} dtk",
-    "timeoutMismatch": {
-      "title": "Batas waktu baca belum diterapkan",
-      "body": "Proxy berjalan dengan {running}, tetapi panel diatur ke {configured}. Ini konfigurasi statis proxy: pasang ulang proxy untuk menerapkannya."
-    },
-    "reinstall": "Pasang ulang proxy",
-    "reinstallConfirmTitle": "Pasang ulang proxy?",
-    "reinstallConfirmDescription": "Container Traefik dibuat ulang dengan pengaturan saat ini. Semua domain tidak dapat diakses selama beberapa detik; sertifikat dan rute tetap disimpan.",
     "remoteSettings": "Port, email ACME, dan penghapusan proxy ini diatur di <link>Server remote</link>.",
     "remoteError": "Tidak dapat membaca proxy di server ini",
     "provision": "Aktifkan proxy",
@@ -241,6 +232,44 @@
       "removeTitle": "Hapus proxy",
       "removeDescription": "Menghapus container Traefik. Domain berhenti merespons sampai proxy diaktifkan lagi; sertifikat tetap disimpan."
     }
+  },
+  "readTimeoutCard": {
+    "title": "Batas waktu baca",
+    "description": "Berapa lama klien boleh mengirim satu request utuh, termasuk unggahan. Traefik memutus koneksi jika batas ini terlewati.",
+    "current": "Terkonfigurasi: {value} ({source}).",
+    "source": {
+      "db": "diatur di sini",
+      "env": "dari environment API",
+      "default": "bawaan Traefik"
+    },
+    "defaultValue": "{n} dtk (bawaan)",
+    "choice": {
+      "default": "Bawaan",
+      "10m": "10 menit",
+      "1h": "1 jam",
+      "custom": "Kustom"
+    },
+    "customLabel": "Nilai kustom",
+    "customPlaceholder": "300, 5m atau 2h",
+    "customHint": "Detik atau durasi seperti 5m atau 1h30m, antara 1 detik dan 24 jam.",
+    "customInvalid": "Masukkan detik atau durasi seperti 5m, antara 1 detik dan 24 jam.",
+    "envNote": "Environment API mengatur <code>PROXY_READ_TIMEOUT</code> ke {value}; nilai itu berlaku selama belum ada nilai tersimpan di sini.",
+    "mismatch": "Proxy berjalan dengan {running}, tetapi yang dikonfigurasi {configured}. Terapkan untuk membuat ulang proxy.",
+    "scopeNote": "Berlaku untuk semua lalu lintas lewat proxy ini di port HTTP dan HTTPS-nya, bukan hanya satu aplikasi atau registry. Naikkan untuk unggahan besar, misalnya push layer image.",
+    "ownerOnly": "Hanya owner yang dapat mengubahnya.",
+    "duration": {
+      "seconds": "{n} dtk",
+      "minutes": "{n} mnt",
+      "hours": "{n} jam"
+    },
+    "save": "Simpan",
+    "apply": "Terapkan",
+    "saving": "Menyimpan…",
+    "saved": "Batas waktu baca disimpan",
+    "failed": "Gagal",
+    "confirmTitle": "Buat ulang proxy?",
+    "confirmDescription": "Batas waktu baca adalah konfigurasi statis proxy, jadi container Traefik yang berjalan dibuat ulang. Semua aplikasi yang dirutekan tidak dapat diakses selama beberapa detik; sertifikat dan rute tetap disimpan.",
+    "confirm": "Simpan dan buat ulang"
   },
   "proxyConfigCard": {
     "title": "Konfigurasi dinamis",

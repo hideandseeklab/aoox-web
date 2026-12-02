@@ -99,6 +99,12 @@
       "doneTitle": "Password direset",
       "doneDescription": "Pakai password ini untuk <code>docker login</code> mulai sekarang. Kamu bisa menampilkannya lagi nanti lewat Tampilkan password.",
       "done": "Tutup"
+    },
+    "readTimeoutNotice": {
+      "title": "Push image besar lewat domain ini bisa gagal",
+      "body": "Proxy memutus request yang lebih lama dari batas waktu bacanya ({value}). Push layer besar ke domain registry lalu gagal dengan <code>unknown: Client Closed Request</code>. Menaikkannya berlaku untuk semua lalu lintas di port 80 dan 443, bukan hanya registry.",
+      "open": "Buka pengaturan proxy",
+      "seconds": "{n} dtk"
     }
   },
   "external": {

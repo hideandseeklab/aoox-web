@@ -3,6 +3,7 @@ import { unstable_rethrow } from "next/navigation"
 import { getTranslations } from "next-intl/server"
 import { DangerZone } from "@/components/custom/danger-zone"
 import { ProxyCard, ProxyRemoveButton } from "@/components/custom/proxy-card"
+import { ProxyReadTimeoutCard } from "@/components/custom/proxy-read-timeout-card"
 import { ProxyDnsCard } from "@/components/custom/proxy-dns-card"
 import { ProxyConfigCard } from "@/components/custom/proxy-config-card"
 import { ProxyTargetSelect } from "@/components/custom/proxy-target-select"
@@ -73,6 +74,14 @@ export default async function ProxyPage({
         </Alert>
       ) : (
         <ProxyCard status={status} canManage={canManage} server={server} />
+      )}
+      {canManage && !("error" in status) && !status.unreachable && (
+        <ProxyReadTimeoutCard
+          key={serverId ?? "host"}
+          status={status}
+          serverId={serverId}
+          isOwner={isOwner}
+        />
       )}
       {dns && <ProxyDnsCard {...dns} serverId={serverId} isOwner={isOwner} />}
       {config && (

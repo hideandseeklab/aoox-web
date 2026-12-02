@@ -32,24 +32,6 @@ export async function provisionProxyAction(): Promise<
   }
 }
 
-/**
- * Replaces the running host proxy with a fresh one (POST /proxy answers 409 while it exists):
- * the container is removed (volumes kept) and created again with the panel's current settings.
- */
-export async function reinstallProxyAction(): Promise<
-  ActionResult<ProxyStatus>
-> {
-  try {
-    const token = await requireToken()
-    await api<void>("/proxy?purge=false", { method: "DELETE", token })
-    const data = await api<ProxyStatus>("/proxy", { method: "POST", token })
-    revalidatePath("/infra/proxy")
-    return { ok: true, data }
-  } catch (err) {
-    return fail(err)
-  }
-}
-
 export async function removeProxyAction(purge: boolean): Promise<ActionResult> {
   try {
     await api<void>(`/proxy?purge=${purge}`, {
@@ -57,6 +39,33 @@ export async function removeProxyAction(purge: boolean): Promise<ActionResult> {
       token: await requireToken(),
     })
     revalidatePath("/infra/proxy")
+    return { ok: true, data: undefined }
+  } catch (err) {
+    return fail(err)
+  }
+}
+
+/**
+ * Sets (or clears with null) the proxy read timeout. A running proxy is recreated only with
+ * `acceptProxyRestart`; without it the API answers 409 when a recreate would be needed.
+ */
+export async function setReadTimeoutAction(input: {
+  serverId: string | null
+  seconds: number | null
+  acceptProxyRestart: boolean
+}): Promise<ActionResult> {
+  try {
+    await api("/proxy/read-timeout", {
+      method: "PUT",
+      body: {
+        seconds: input.seconds,
+        acceptProxyRestart: input.acceptProxyRestart,
+        ...(input.serverId ? { serverId: input.serverId } : {}),
+      },
+      token: await requireToken(),
+    })
+    revalidatePath("/infra/proxy")
+    revalidatePath("/registry")
     return { ok: true, data: undefined }
   } catch (err) {
     return fail(err)

@@ -447,6 +447,7 @@
       "deleteDnsConnections": "Hapus koneksi penyedia DNS",
       "postDnsConnectionsTest": "Tes koneksi penyedia DNS",
       "putProxyDns": "Aktifkan sertifikat DNS-01 pada proxy",
+      "putProxyReadTimeout": "Ubah batas waktu baca proxy",
       "deleteProxyDns": "Nonaktifkan sertifikat DNS-01 pada proxy",
       "postApplicationsDomainsDnsSync": "Sinkronkan record DNS domain",
       "postBackupDestinations": "Tambah tujuan backup S3",

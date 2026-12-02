@@ -28,9 +28,7 @@
       "publicIp": "Public IP",
       "publicIpPlaceholder": "empty = detect automatically",
       "registryHost": "Registry public host",
-      "readTimeout": "Proxy read timeout",
-      "readTimeoutPlaceholder": "empty = 60 (Traefik default)",
-      "readTimeoutHint": "Seconds a client may take to send a whole request, upload included (<code>300</code> or <code>5m</code>, 1 to 86400). Traefik's default is 60 s; raise it for large uploads from slow connections, e.g. 300. Applies to every proxy aoox installs, and takes effect when the proxy is reinstalled.",
+      "readTimeoutMoved": "The proxy read timeout moved to the <link>Proxy page</link>.",
       "save": "Save Network"
     }
   },
@@ -213,13 +211,6 @@
     "readTimeout": "Read timeout",
     "readTimeoutDefault": "60 s (default)",
     "readTimeoutSeconds": "{seconds} s",
-    "timeoutMismatch": {
-      "title": "Read timeout not applied yet",
-      "body": "The proxy runs with {running}, but the panel is set to {configured}. It is static proxy configuration: reinstall the proxy to apply it."
-    },
-    "reinstall": "Reinstall proxy",
-    "reinstallConfirmTitle": "Reinstall the proxy?",
-    "reinstallConfirmDescription": "The Traefik container is recreated with the current settings. Every domain is unreachable for a few seconds; certificates and routes are kept.",
     "remoteSettings": "Ports, the ACME email and removal of this proxy are managed under <link>Remote servers</link>.",
     "remoteError": "Could not read the proxy on this server",
     "provision": "Enable proxy",
@@ -241,6 +232,44 @@
       "removeTitle": "Remove the proxy",
       "removeDescription": "Deletes the Traefik container. Domains stop answering until the proxy is enabled again; certificates are kept."
     }
+  },
+  "readTimeoutCard": {
+    "title": "Read timeout",
+    "description": "How long a client may take to send a whole request, uploads included. Traefik cuts the connection when it is exceeded.",
+    "current": "Configured: {value} ({source}).",
+    "source": {
+      "db": "set here",
+      "env": "from the API environment",
+      "default": "Traefik default"
+    },
+    "defaultValue": "{n} s (default)",
+    "choice": {
+      "default": "Default",
+      "10m": "10 minutes",
+      "1h": "1 hour",
+      "custom": "Custom"
+    },
+    "customLabel": "Custom value",
+    "customPlaceholder": "300, 5m or 2h",
+    "customHint": "Seconds or a duration such as 5m or 1h30m, between 1 second and 24 hours.",
+    "customInvalid": "Enter seconds or a duration such as 5m, between 1 second and 24 hours.",
+    "envNote": "The API environment sets <code>PROXY_READ_TIMEOUT</code> to {value}; it applies while nothing is stored here.",
+    "mismatch": "The proxy runs with {running}, but {configured} is configured. Apply it to recreate the proxy.",
+    "scopeNote": "It applies to all traffic through this proxy on its HTTP and HTTPS ports, not only to one application or the registry. Raise it for large uploads such as image layer pushes.",
+    "ownerOnly": "Only an owner can change it.",
+    "duration": {
+      "seconds": "{n} s",
+      "minutes": "{n} min",
+      "hours": "{n} h"
+    },
+    "save": "Save",
+    "apply": "Apply",
+    "saving": "Saving…",
+    "saved": "Read timeout saved",
+    "failed": "Failed",
+    "confirmTitle": "Recreate the proxy?",
+    "confirmDescription": "The read timeout is static proxy configuration, so the running Traefik container is recreated. Every routed app is unreachable for a few seconds; certificates and routes are kept.",
+    "confirm": "Save and recreate"
   },
   "proxyConfigCard": {
     "title": "Dynamic configuration",

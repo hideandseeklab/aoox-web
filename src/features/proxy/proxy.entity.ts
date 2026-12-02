@@ -12,8 +12,10 @@ export interface ProxyStatus {
   customCerts?: boolean
   /** Read timeout (seconds) the running proxy was created with; null = Traefik's default (60 s). */
   readTimeout?: number | null
-  /** The panel's `PROXY_READ_TIMEOUT` in seconds (null = default); applied on the next proxy install. */
+  /** The configured read timeout in seconds (stored value, else the API's env fallback; null = default). */
   configuredReadTimeout?: number | null
+  /** Where the configured value comes from: stored in the panel, the API's env, or the Traefik default. */
+  readTimeoutSource?: "db" | "env" | "default"
   /** Why the Docker daemon could not be asked (the other fields are then placeholders); null/absent = it answered. */
   unreachable?: string | null
 }

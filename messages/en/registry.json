@@ -99,6 +99,12 @@
       "doneTitle": "Password reset",
       "doneDescription": "Use this password for <code>docker login</code> from now on. You can show it again later with Show password.",
       "done": "Close"
+    },
+    "readTimeoutNotice": {
+      "title": "Large image pushes may fail through this domain",
+      "body": "The proxy cuts a request that takes longer than its read timeout ({value}). Pushing a big layer to the registry domain then fails with <code>unknown: Client Closed Request</code>. Raising it applies to all traffic on ports 80 and 443, not only the registry.",
+      "open": "Open proxy settings",
+      "seconds": "{n} s"
     }
   },
   "external": {

@@ -447,6 +447,7 @@
       "deleteDnsConnections": "Delete DNS provider connection",
       "postDnsConnectionsTest": "Test DNS provider connection",
       "putProxyDns": "Enable DNS-01 certificates on a proxy",
+      "putProxyReadTimeout": "Change the proxy read timeout",
       "deleteProxyDns": "Disable DNS-01 certificates on a proxy",
       "postApplicationsDomainsDnsSync": "Sync domain DNS record",
       "postBackupDestinations": "Add S3 backup destination",

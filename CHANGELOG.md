@@ -8,6 +8,11 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ## [Unreleased]
 
+### UI UX Improvement
+
+- Reverse proxy page: a "Read timeout" card with quick choices (Default, 10 minutes, 1 hour) and a custom value (`300`, `5m`, `1h30m`), for the aoox host and for each remote server through "Proxy on". Saving on a running proxy asks for confirmation (the proxy is recreated; routed apps are unreachable for a few seconds) and the card warns and offers "Apply" when the running proxy differs from the configured value. This replaces the "Proxy read timeout" field under Environment (now a pointer to the Proxy page) and the "Reinstall proxy" button of the old mismatch warning.
+- Registry page: when the registry has a domain and the proxy runs with a read timeout of 60 s or less, a warning explains that large layer pushes can fail with `Client Closed Request`, that the setting affects all traffic on ports 80 and 443, and links to the proxy setting.
+
 ## [0.1.3] - 2026-12-01
 
 Tells you when saving a domain recreated the reverse proxy for Let's Encrypt, and makes the Registry page retry and show the reason while the registry restarts.
